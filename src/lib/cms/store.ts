@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import { BUSINESS_CONFIG } from "@/config/business";
@@ -17,6 +18,7 @@ import type {
 
 const DATA_DIR = path.resolve(process.cwd(), "data");
 const CMS_FILE = path.join(DATA_DIR, "eleve-cms.json");
+const TMP_CMS_FILE = path.join(os.tmpdir(), "eleve-cms.json");
 
 function createInitialCmsState(): CmsState {
   return {
@@ -51,13 +53,23 @@ function createInitialCmsState(): CmsState {
 
 let writeQueue: Promise<void> = Promise.resolve();
 
-async function ensureDataFile(): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
+async function readJsonIfExists(filePath: string): Promise<CmsState | null> {
   try {
-    await fs.access(CMS_FILE);
+    const raw = await fs.readFile(filePath, "utf8");
+    return JSON.parse(raw) as CmsState;
   } catch {
-    const initial = createInitialCmsState();
-    await fs.writeFile(CMS_FILE, JSON.stringify(initial, null, 2), "utf8");
+    return null;
+  }
+}
+
+async function writeCmsState(state: CmsState): Promise<void> {
+  const payload = JSON.stringify(state, null, 2);
+  try {
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    await fs.writeFile(CMS_FILE, payload, "utf8");
+  } catch {
+    // Serverless environments (e.g. Vercel /var/task) have a read-only working dir; fall back to /tmp.
+    await fs.writeFile(TMP_CMS_FILE, payload, "utf8");
   }
 }
 
@@ -65,9 +77,11 @@ class LocalCmsRepository implements CmsRepository {
   readonly mode = "local" as const;
 
   async getState(): Promise<CmsState> {
-    await ensureDataFile();
-    const raw = await fs.readFile(CMS_FILE, "utf8");
-    return JSON.parse(raw) as CmsState;
+    return (
+      (await readJsonIfExists(CMS_FILE)) ??
+      (await readJsonIfExists(TMP_CMS_FILE)) ??
+      createInitialCmsState()
+    );
   }
 
   private async mutate(updater: (state: CmsState) => CmsState): Promise<CmsState> {
@@ -75,11 +89,7 @@ class LocalCmsRepository implements CmsRepository {
     writeQueue = writeQueue.then(async () => {
       const current = await this.getState();
       updatedState = updater(current);
-      await fs.writeFile(
-        CMS_FILE,
-        JSON.stringify(updatedState, null, 2),
-        "utf8"
-      );
+      await writeCmsState(updatedState);
     });
     await writeQueue;
     return updatedState;
