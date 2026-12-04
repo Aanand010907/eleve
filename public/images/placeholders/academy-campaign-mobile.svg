@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1200" width="960" height="1200" role="img" aria-label="Mobile Academy editorial placeholder">
+  <defs>
+    <linearGradient id="academyMobileTone" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#221F1B" />
+      <stop offset="100%" stop-color="#111110" />
+    </linearGradient>
+  </defs>
+  <rect width="960" height="1200" fill="url(#academyMobileTone)" />
+  <rect x="40" y="40" width="880" height="1120" fill="none" stroke="#D9B77C" stroke-opacity="0.22" stroke-width="1" />
+  <circle cx="480" cy="600" r="210" fill="none" stroke="#D9B77C" stroke-opacity="0.18" stroke-width="1" />
+  <text x="480" y="586" text-anchor="middle" fill="#D9B77C" fill-opacity="0.82" font-family="Georgia, serif" font-size="24" letter-spacing="7">ÉLEVÉ ACADEMY</text>
+  <text x="480" y="624" text-anchor="middle" fill="#B8A18D" fill-opacity="0.7" font-family="sans-serif" font-size="14" letter-spacing="4">MOBILE PORTRAIT · 960 × 1200</text>
+</svg>

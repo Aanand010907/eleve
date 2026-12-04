@@ -1,0 +1,14 @@
+{
+  "mobile-390": {
+    "domContentLoadedMs": 20,
+    "loadEventMs": 88,
+    "fcpMs": 56,
+    "transferSizeKb": 8.9
+  },
+  "desktop-1440": {
+    "domContentLoadedMs": 17,
+    "loadEventMs": 37,
+    "fcpMs": 48,
+    "transferSizeKb": 0.3
+  }
+}

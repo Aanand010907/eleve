@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1200" width="960" height="1200" role="img" aria-label="Skin editorial placeholder">
+  <defs>
+    <linearGradient id="stoneSkin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EAE3D7" />
+      <stop offset="100%" stop-color="#DDD2C2" />
+    </linearGradient>
+  </defs>
+  <rect width="960" height="1200" fill="url(#stoneSkin)" />
+  <rect x="40" y="40" width="880" height="1120" fill="none" stroke="#111110" stroke-opacity="0.14" stroke-width="1" />
+  <circle cx="480" cy="600" r="240" fill="none" stroke="#B8A18D" stroke-opacity="0.55" stroke-width="1.2" />
+  <text x="480" y="590" text-anchor="middle" fill="#111110" fill-opacity="0.68" font-family="Georgia, serif" font-size="24" letter-spacing="7">02 · SKIN</text>
+  <text x="480" y="628" text-anchor="middle" fill="#111110" fill-opacity="0.45" font-family="sans-serif" font-size="14" letter-spacing="4">EDITORIAL PLACEHOLDER · 960 × 1200</text>
+</svg>

@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/editorial.css";
+
+@theme inline {
+  --color-midnight: var(--color-midnight-black);
+  --color-champagne: var(--color-champagne-gold);
+  --color-ivory: var(--color-ivory);
+  --color-mocha: var(--color-mocha);
+  --color-mocha-ink: var(--color-mocha-ink);
+  --color-pearl: var(--color-pearl-white);
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--color-midnight-black);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

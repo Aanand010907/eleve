@@ -1,0 +1,31 @@
+:root {
+  /* Approved ÉLEVÉ Colour Palette */
+  --color-midnight-black: #111110;
+  --color-champagne-gold: #d9b77c;
+  --color-ivory: #f5f0e8;
+  --color-mocha: #b8a18d;
+  --color-mocha-ink: #5e544b;
+  --color-pearl-white: #ffffff;
+
+  /* Semantic Surface & Ink Tokens */
+  --surface-dark: var(--color-midnight-black);
+  --surface-light: var(--color-ivory);
+  --surface-pure: var(--color-pearl-white);
+
+  --ink-on-dark: var(--color-ivory);
+  --ink-on-dark-muted: var(--color-mocha);
+  --ink-on-light: var(--color-midnight-black);
+  --ink-on-light-muted: #5e544b;
+
+  /* Hairline Borders */
+  --border-on-dark: rgba(217, 183, 124, 0.22);
+  --border-on-light: rgba(17, 17, 16, 0.14);
+
+  /* Editorial Layout Rhythm */
+  --container-max: 84rem;
+  --gutter-inline: clamp(1.25rem, 4vw, 4rem);
+  --section-space: clamp(4.5rem, 9vw, 8.5rem);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}

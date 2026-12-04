@@ -1,0 +1,60 @@
+.editorial-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter-inline);
+}
+
+.editorial-section {
+  padding-block: var(--section-space);
+}
+
+.editorial-hairline-dark {
+  border-color: var(--border-on-dark);
+}
+
+.editorial-hairline-light {
+  border-color: var(--border-on-light);
+}
+
+.editorial-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.editorial-frame img {
+  transition: transform 900ms var(--ease-editorial);
+}
+
+.editorial-service-card:hover .editorial-frame img,
+.editorial-service-card:focus-visible .editorial-frame img {
+  transform: scale(1.03);
+}
+
+/* Hide horizontal scrollbar for mobile swipeable collections while keeping native touch scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Accessible Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--color-champagne-gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-frame img {
+    transition: none;
+  }
+
+  .editorial-service-card:hover .editorial-frame img,
+  .editorial-service-card:focus-visible .editorial-frame img {
+    transform: none;
+  }
+}
